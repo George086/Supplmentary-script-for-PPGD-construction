@@ -30,7 +30,7 @@ def merge_virus(path,source):
             if count3 %10 ==0:
                 print(source+'-count3: ',count3)
             sample = i.split('.fna')[0].split('.contigs')[0]
-            path2 = path + '/' + i + '/' + i.split('.fna')[0] + '_Q1.fna'
+            path2 = path + '/' + i + '/' + i.split('.fna')[0] + '_final.fna'
             try:
                 with open(path2,'r') as f:
                     for j in f:
