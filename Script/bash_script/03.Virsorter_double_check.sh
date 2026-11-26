@@ -1,13 +1,13 @@
-#£¡/bin/base
+#!/bin/base
 
-## Use quality control enviroment£¨03.quality_control.yaml£©##
+## Use quality control enviromentÂ£Â¨03.quality_control.yamlÂ£Â©##
 ## Use virsorter2 to predict viral sequences ##
 
 for line in `ls ../../Example_input/`
 do
 singularity run ../../Database/virsorter_software/virsorter2.sif run -i ../../Example_output/Checkv_result/${line}/${line%.fna}_Q1.fna -w ../../Example_output/Virsorter_result/${line} -j 20 --include-groups dsDNAphage,NCLDV,RNA,ssDNA,lavidaviridae
 python ../python_script/04.Get_fna_name.py -f1 ../../Example_output/Virsorter_result/${line}/${line}_name.txt -i ../../Example_output/Virsorter_result/${line}/final-viral-combined.fa
-seqkit grep -j 20 -f ../../Example_output/Virsorter_result/${line}/${line}_name.txt ../../Example_output/Checkv_result/${line}/${line%.fna}_Q1.fna -o ../../Example_output/Virsorter_result/${line}/clean_virus_seq.fa
+seqkit grep -j 20 -f ../../Example_output/Virsorter_result/${line}/${line}_name.txt ../../Example_output/Checkv_result/${line}/${line%.fna}_Q1.fna -o ../../Example_output/Checkv_result/${line}/${line%.fna}_final.fna
 done 
 
 ## Prepare sequence for dramv ##
